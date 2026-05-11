@@ -1,48 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, FlatList, Image, ScrollView, Pressable} from 'react-native';
-import { useEffect, useState } from 'react';
-import { Food } from './data/food';
-import axios from 'axios';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import {FoodCard} from './components/FoodCard'
+import { StyleSheet} from 'react-native';
+import { FoodScreen } from './components/FoodScreen'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
 export default function App() {
-  
 
-const foodService = {
-  getFood(): Promise<Food> {
-    return axios.get<Food>("http://192.168.1.157:8000/search?city=Boston&state=MA&max_pages=1")
-      .then((res) => res.data);
-  }
-}
-
-const [req, setReq] = useState<Food | null>(null);
-
-useEffect(() => {
-  foodService.getFood().then((data) => {
-    setReq(data);
-  });
-}, []);
-
- if (!req) return <Text>Loading...</Text>;
+const queryClient = new QueryClient();
 
 return (
-  <SafeAreaProvider>
-  <SafeAreaView>
-    <ScrollView>
-    {req.restaurants.map((r) => (
-      <Pressable key={r.url} onPress={() => console.log(r.name)}>
-      <FoodCard title={r.name} 
-                description={r.cuisine} 
-                addr={r.address}
-                url={r.url}
-                cuisine={r.cuisine}
-                >
-      </FoodCard>
-      </Pressable>
-      ))}
-   </ScrollView>
-  </SafeAreaView>
-  </SafeAreaProvider>
+<QueryClientProvider client={queryClient}>
+      <FoodScreen />
+    </QueryClientProvider> 
 ); 
 }
 

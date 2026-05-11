@@ -14,14 +14,12 @@ export const FoodCard = ({ title, description, addr, url, cuisine }: Props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const insets = useSafeAreaInsets();
   return (
-    // <Pressable onPress={() => setModalVisible(!modalVisible)}>
       <View style={styles.card}>
         <Text style={styles.title}>{title}</Text>
         <Text>{description}</Text>
         <Text>{addr}</Text>
         {/* <Button title='+'></Button> */}
       </View>
-    // </Pressable>
   );
 };
 
